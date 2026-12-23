@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2A3BB7"><title>關係</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#2A3BB7;color:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;overflow-x:hidden}
+form{width:100%;max-width:392px;margin:0 auto;padding:max(56px,12dvh) 24px 32px}
+h1{font-size:44px;line-height:1.1;margin:0 0 24px}
+label{display:block;margin-bottom:8px;color:#E3E7FF}
+input,button{width:100%;min-height:56px;font:inherit;font-size:18px;border-radius:16px;border:0}
+input{padding:0 18px;background:#fff;color:#14172B}
+button{margin-top:12px;background:#FFC93C;color:#14172B;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}:focus-visible{outline:3px solid #14172B;outline-offset:2px}
+#m{min-height:24px;margin-top:14px}
+svg{display:block;width:100%;max-width:560px;margin:0 auto}
+</style></head><body>
+<form id="f"><h1>關係</h1><label for="pw">密碼</label>
+<input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<button id="b">打開</button><div id="m" role="status"></div></form>
+<svg viewBox="0 0 360 184" aria-hidden="true"><circle cx="180" cy="184" r="180" fill="#3445C0"/><circle cx="180" cy="184" r="142" fill="#4252CB"/><circle cx="180" cy="184" r="104" fill="#5767D8"/><circle cx="180" cy="184" r="66" fill="#6F7EE6"/><circle cx="180" cy="184" r="28" fill="#fff"/></svg>
+<script>
+{
+const LOCK = {"salt":"qJyY99fLP8WoUZCWp6O2Fw==","iv":"6ZGmFg03iJXUaWnY","priv":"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"}, un = (s) => Uint8Array.from(atob(s), (x) => x.charCodeAt(0));
+const $ = (i) => document.getElementById(i), K = 'rel-pw', m = $('m'), b = $('b'), pw = $('pw');
+const store = (v) => { try { if (v === null) localStorage.removeItem(K); else if (v) localStorage.setItem(K, v); else return localStorage.getItem(K); } catch (e) {} };
+const open = async (p) => {
+  b.disabled = true; m.textContent = '解鎖中…';
+  try {
+    const r = await fetch('d.bin', {cache: 'no-cache'}); if (!r.ok) throw new Error('net');
+    const u = new Uint8Array(await r.arrayBuffer());
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
+    const kek = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: un(LOCK.salt), iterations: 600000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    let pk; try { pk = await crypto.subtle.decrypt({name: 'AES-GCM', iv: un(LOCK.iv)}, kek, un(LOCK.priv)); } catch (e) { throw new Error('pw'); }
+    const priv = await crypto.subtle.importKey('pkcs8', pk, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['decrypt']);
+    const raw = await crypto.subtle.decrypt({name: 'RSA-OAEP'}, priv, u.slice(0, 384));
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const t = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(384, 396)}, key, u.slice(396)));
+    store(p); document.open(); document.write(t); document.close();
+  } catch (e) { b.disabled = false; if (e.message === 'pw') { store(null); m.textContent = '密碼不對，再試一次'; pw.select(); } else m.textContent = '載入失敗，請重新整理'; }
+};
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const p = pw.value.trim(); if (p) open(p); });
+const s = store(); if (s) open(s);
+}
+</script></body></html>
